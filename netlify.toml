@@ -1,0 +1,8 @@
+[build]
+  publish = "public"
+
+[[redirects]]
+  from = "/*"
+  to = "https://github.com/ahus1/switchyard-for-keycloak"
+  status = 302
+  force = true
