@@ -1,8 +1,6 @@
 [build]
+  command = "npm run build"
   publish = "public"
 
-[[redirects]]
-  from = "/*"
-  to = "https://github.com/ahus1/switchyard-for-keycloak"
-  status = 302
-  force = true
+[build.environment]
+  NODE_VERSION = "22"

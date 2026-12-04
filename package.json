@@ -1,0 +1,13 @@
+{
+  "name": "www-switchyard-for-keycloak-org",
+  "private": true,
+  "description": "Landing page of Switchyard for Keycloak",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "http-server public -p 8080 -c-1 --silent",
+    "preview": "npm start"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

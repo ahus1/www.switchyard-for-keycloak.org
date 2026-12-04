@@ -2,11 +2,167 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Switchyard for Keycloak</title>
-<meta http-equiv="refresh" content="0; url=https://github.com/ahus1/switchyard-for-keycloak">
-<link rel="canonical" href="https://github.com/ahus1/switchyard-for-keycloak">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Switchyard for Keycloak: upgrade and roll back Keycloak while your users stay logged in</title>
+<meta name="description" content="Switchyard for Keycloak turns a Keycloak upgrade into a traffic switch with an undo button: two clusters, kept in sync, one call to switch and one to roll back.">
+<link rel="icon" type="image/svg+xml" href="/img/switchyard-favicon.svg">
+<link rel="preload" href="/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
-<p>Redirecting to <a href="https://github.com/ahus1/switchyard-for-keycloak">https://github.com/ahus1/switchyard-for-keycloak</a></p>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <a class="brand" href="#top"><img src="/img/switchyard-mark.svg" alt="" width="32" height="32"><span>Switchyard <small>for Keycloak</small></span></a>
+  <nav aria-label="Main">
+    <a href="#problem">The problem</a>
+    <a href="#how">How it works</a>
+    <a href="#switch">The switch</a>
+    <a href="#timeline">The timeline</a>
+    <a class="button small" href="https://github.com/ahus1/switchyard-for-keycloak">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+    <div class="hero-text">
+    <p class="badge">In preview</p>
+    <h1>Upgrade and roll back Keycloak, <em>while your users stay logged in</em></h1>
+    <p class="lead">For teams whose Keycloak must not go down.</p>
+    <p class="cta">
+      <a class="button" href="https://github.com/ahus1/switchyard-for-keycloak#try-it-on-your-machine">Try it in the sandbox</a>
+      <a class="button ghost" href="https://github.com/ahus1/switchyard-for-keycloak">View on GitHub</a>
+    </p>
+    </div>
+    <img class="hero-logo" src="/img/switchyard-mark.svg" alt="" width="360" height="360">
+    </div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="wrap narrow">
+    <p class="eyebrow">The problem</p>
+    <h2>Today, a minor or major Keycloak upgrade means downtime</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="num">1</span>
+        <h3>Nobody can log in</h3>
+        <p>During the maintenance window nobody can log in or refresh tokens.</p>
+      </article>
+      <article class="card reveal">
+        <span class="num">2</span>
+        <h3>A rollback loses data</h3>
+        <p>Rolling back means restoring a backup, and losing everything since.</p>
+      </article>
+    </div>
+    <p class="note reveal">The new minor or major version migrates the database schema, so the old and the new version cannot run side by side.</p>
+  </div>
+</section>
+
+<section id="how" class="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Two clusters, one proxy, kept in sync</h2>
+    <div class="how-grid">
+      <div class="sticky">
+        <svg class="diagram" id="diagram" data-phase="1" viewBox="-4 -4 808 552" role="img" aria-label="Browsers and applications reach the Switchyard proxy, which sends their traffic to BLUE, the current version, and replays each change of BLUE on GREEN, the new version on a clone; after the switch, it sends the traffic to GREEN and replays GREEN's changes on BLUE">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
+          </defs>
+          <rect class="box" x="290" y="0" width="220" height="84" rx="14"/><text x="400" y="36">Browsers and</text><text x="400" y="68">applications</text>
+          <line class="line" x1="400" y1="84" x2="400" y2="136"/>
+          <rect class="box" x="290" y="140" width="220" height="400" rx="14"/><text class="name" x="400" y="190">Switchyard</text><text class="name" x="400" y="222">proxy</text>
+          <text class="small" x="400" y="430">replays each</text><text class="small" x="400" y="458">change on the</text><text class="small" x="400" y="486">other cluster</text>
+          <path class="line t-blue" d="M290,270 L180,270"/><text class="lbl" x="235" y="256">traffic</text>
+          <path class="line t-green" d="M510,270 L620,270"/><text class="lbl" x="565" y="256">traffic</text>
+          <path class="line flow f-fwd" d="M160,370 L640,370"/>
+          <path class="line flow f-back" d="M640,370 L160,370"/>
+          <text class="lbl" x="225" y="356">changes</text><text class="lbl" x="575" y="356">changes</text>
+          <g class="cluster blue"><rect x="0" y="140" width="180" height="400" rx="14"/><text class="name" x="90" y="190">BLUE</text><text class="small" x="90" y="222">current version</text>
+            <rect class="node" x="15" y="310" width="150" height="120" rx="8"/><text x="90" y="372">Keycloak</text><text class="small lbl" x="90" y="405">with extension</text></g>
+          <g class="cluster green"><rect x="620" y="140" width="180" height="400" rx="14"/><text class="name" x="710" y="190">GREEN</text><text class="small" x="710" y="222">new version,</text><text class="small" x="710" y="250">on a clone</text>
+            <rect class="node" x="635" y="310" width="150" height="120" rx="8"/><text x="710" y="372">Keycloak</text><text class="small lbl" x="710" y="405">with extension</text></g>
+        </svg>
+      </div>
+      <ol class="steps">
+        <li data-phase="1" class="step">
+          <div><h3>Your users stay on BLUE</h3>
+          <p>Each cluster has its own database. A small Keycloak extension, loaded by every node of both clusters, reports logins, refreshes and logouts.</p></div>
+        </li>
+        <li data-phase="2" class="step">
+          <div><h3>The proxy replays every change</h3>
+          <p>The proxy replays each change on the other cluster moments later, in both directions. GREEN starts on a clone, a copy of BLUE's database, and catches up from the queue.</p></div>
+        </li>
+        <li data-phase="3" class="step">
+          <div><h3>Switch, and the changes flow back</h3>
+          <p>The traffic goes to GREEN, and GREEN's changes flow back to BLUE the same way, so a rollback keeps them.</p></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="switch">
+  <div class="wrap narrow">
+    <p class="eyebrow">The switch</p>
+    <h2>Switch with one call, and back the same way</h2>
+    <ul class="ticks">
+      <li class="reveal">Sessions and refresh tokens survive the switch</li>
+      <li class="reveal">User profiles, credentials, consents and memberships stay in sync</li>
+      <li class="reveal">Realm settings, clients, roles and groups stay frozen during the upgrade</li>
+      <li class="reveal">Applications need no changes</li>
+      <li class="reveal">Upgrades between Keycloak 26.6, 26.7 and 26.8, each tested end-to-end</li>
+    </ul>
+    <figure class="code reveal">
+      <pre><code><span class="c">$</span> curl -X POST -d '{"mode":"<b class="g">GREEN</b>"}' "$PROXY/q/switchyard/cutover"   <span class="k"># switch</span>
+<span class="c">$</span> curl -X POST -d '{"mode":"<b class="b">BLUE</b>"}'  "$PROXY/q/switchyard/cutover"   <span class="k"># and back</span></code></pre>
+    </figure>
+  </div>
+</section>
+
+<section id="timeline" class="timeline-section">
+  <div class="wrap narrow">
+    <p class="eyebrow">The timeline</p>
+    <h2>Prepare at your pace, switch in an instant, roll back for days</h2>
+    <ol class="timeline" id="timeline-list">
+      <li class="reveal" data-i="1"><h3>Wake</h3><p>Switchyard starts recording changes on BLUE</p><span>seconds</span></li>
+      <li class="reveal" data-i="2"><h3>Clone</h3><p>GREEN upgrades a copy to the new Keycloak</p><span>minutes to hours</span></li>
+      <li class="reveal" data-i="3"><h3>Verify</h3><p>Check GREEN, then decide to switch</p><span>your call</span></li>
+      <li class="reveal" data-i="4"><h3>Switch</h3><p>Traffic moves to GREEN</p><span>an instant</span></li>
+      <li class="reveal" data-i="5"><h3>Watch</h3><p>Roll back any time until the final go</p><span>hours to days</span></li>
+      <li class="reveal" data-i="6"><h3>Sleep</h3><p>Switchyard stops recording, BLUE retires</p><span>seconds</span></li>
+    </ol>
+    <p class="note reveal">A no-go at any step allows you to go back to BLUE and safely start over.</p>
+  </div>
+</section>
+
+<section id="try" class="try">
+  <div class="wrap narrow center">
+    <img class="logo reveal" src="/img/switchyard.svg" alt="Switchyard: zero-downtime upgrades, blue-green deployments for Keycloak" width="520" height="171">
+    <h2>Try it in the sandbox</h2>
+    <p>One script starts both clusters and the proxy.</p>
+    <p class="cta">
+      <a class="button" href="https://github.com/ahus1/switchyard-for-keycloak#try-it-on-your-machine">Start the sandbox</a>
+      <a class="button ghost" href="https://github.com/ahus1/switchyard-for-keycloak">github.com/ahus1/switchyard-for-keycloak</a>
+    </p>
+    <p class="preview">In preview: try it in your test environment and <a href="https://github.com/ahus1/switchyard-for-keycloak/blob/main/docs/feedback.md">tell us what breaks</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Switchyard for Keycloak</strong> is a community project, licensed under the <a href="https://github.com/ahus1/switchyard-for-keycloak/blob/main/LICENSE.txt">Apache License 2.0</a>.</p>
+    <p>Keycloak™ is a trademark of The Linux Foundation®. Keycloak is a Cloud Native Computing Foundation incubating project. The Switchyard logo is not a Keycloak logo.</p>
+    <p><a href="/slides/">Slides</a> · <a href="https://github.com/ahus1/switchyard-for-keycloak">Source</a> · <a href="https://github.com/ahus1/switchyard-for-keycloak/issues">Issues</a> · <a href="https://github.com/ahus1/switchyard-for-keycloak/security/policy">Security</a> · <a href="https://www.ahus1.de/impressum">Imprint</a></p>
+  </div>
+</footer>
 </body>
 </html>

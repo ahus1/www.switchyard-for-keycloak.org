@@ -1,0 +1,7 @@
+node_modules/
+.idea/
+switchyard-0.3.1/
+.cache/
+public/img/
+public/fonts/
+public/slides/
