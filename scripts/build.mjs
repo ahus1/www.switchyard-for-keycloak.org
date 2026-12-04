@@ -5,6 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Resvg } from '@resvg/resvg-js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = process.env.SWITCHYARD_REPO || 'https://github.com/ahus1/switchyard-for-keycloak.git';
@@ -41,6 +42,16 @@ for (const dir of ['img', 'fonts', 'slides']) {
 for (const logo of ['switchyard.svg', 'switchyard-mark.svg', 'switchyard-favicon.svg']) {
   cpSync(join(cache, 'docs', 'logo', logo), join(pub, 'img', logo));
 }
+
+// the social card: the wide logo, centred on white at the 2:1 size that social networks show
+// the logo darkens its green text for light backgrounds with a media query, which the renderer ignores, so the card applies it here
+const lightLogo = readFileSync(join(cache, 'docs', 'logo', 'switchyard.svg'), 'utf8').replace(
+  /<[^<>]*font-size:(?:20|66\.6667)px[^<>]*>/g,
+  (tag) => tag.replace('fill:#0cb87f', 'fill:#07875d'),
+);
+const logo = Buffer.from(lightLogo).toString('base64');
+const card = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="640"><rect width="1280" height="640" fill="#fff"/><image x="80" y="${(640 - 1120 * 57.885 / 175.4097) / 2}" width="1120" height="${(1120 * 57.885) / 175.4097}" xlink:href="data:image/svg+xml;base64,${logo}"/></svg>`;
+writeFileSync(join(pub, 'img', 'social-card.png'), new Resvg(card).render().asPng());
 
 const fonts = [
   ['barlow', 'barlow-latin-400-normal.woff2'],

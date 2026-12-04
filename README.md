@@ -34,5 +34,6 @@ The decks' footer shows the date and commit of the fetched ref.
 
 The text follows the pitch deck in the Switchyard repository (CC BY 4.0), and the decks keep their licence.
 The fonts Barlow, Barlow Condensed and JetBrains Mono are under the SIL Open Font License 1.1; their licence texts are copied to `public/fonts/` with them.
+The build renders the social card `img/social-card.png` from the wide logo, and the page's `og:` tags point to the site's address.
 The build also writes `/slides/third-party-notices.txt`, which lists the packages in the decks' bundles with their licences.
 The logo is not a Keycloak logo; see the trademark terms in the Switchyard README.
