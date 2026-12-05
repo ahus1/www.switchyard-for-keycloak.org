@@ -4,3 +4,19 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Slidev routes each slide as /slides/<deck>/<n>; Netlify reads only the root-level redirects, not the deck's own _redirects
+[[redirects]]
+  from = "/slides/pitch/*"
+  to = "/slides/pitch/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/slides/decision-makers/*"
+  to = "/slides/decision-makers/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/slides/conference/*"
+  to = "/slides/conference/index.html"
+  status = 200
