@@ -78,14 +78,17 @@ nav a.active{color:var(--link);font-weight:600}
 /* how it works */
 .how{background:var(--bg-alt)}
 .how-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:2rem}
-.sticky{position:sticky;top:6rem}
+.how-head{position:sticky;top:3.6rem;z-index:3;background:var(--bg-alt);padding:.8rem 0 .6rem;border-bottom:1px solid var(--rule)}
+.how-head h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0}
+.how-head .eyebrow{margin-bottom:.2rem}
+.sticky{position:sticky;top:10rem}
 .steps{list-style:none;margin:0;padding:0}
 .step{min-height:60vh;display:flex;flex-direction:column;justify-content:center;opacity:.45;transition:opacity .4s}
 .step>div{padding:.2rem 0 .2rem 1.4rem;border-left:4px solid var(--rule);transition:border-color .4s}
 .step.on{opacity:1}
 .step.on>div{border-color:var(--link)}
 .step[data-phase="3"].on>div{border-color:var(--green-accent)}
-@media (max-width:60rem){.how-grid{grid-template-columns:1fr}.sticky{top:4.2rem;z-index:2;background:var(--bg-alt);padding:.5rem 0}.step{min-height:45vh}}
+@media (max-width:60rem){.how-grid{grid-template-columns:1fr}.sticky{top:9rem;z-index:2;background:var(--bg-alt);padding:.5rem 0}.step{min-height:45vh}}
 .diagram{display:block;width:100%;max-width:34rem;margin:0 auto;font-family:inherit;background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
 .diagram text{fill:var(--text);font-size:26px;text-anchor:middle}
 .diagram .small{font-size:23px;fill:var(--muted)}
