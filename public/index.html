@@ -84,14 +84,14 @@
     </div>
     <div class="how-grid">
       <div class="sticky">
-        <svg class="diagram" id="diagram" data-phase="1" viewBox="-4 -4 808 552" role="img" aria-label="Browsers and applications reach the Switchyard proxy, which sends their traffic to BLUE, the current version, and replays each change of BLUE on GREEN, the new version on a clone; after the switch, it sends the traffic to GREEN and replays GREEN's changes on BLUE">
+        <svg class="diagram" id="diagram" data-phase="1" viewBox="-4 -4 808 552" role="img" aria-label="Browsers and applications reach the Switchyard proxy, which sends their traffic to BLUE, the current version, and by default replays BLUE's changes on GREEN, the new version on a clone. After the switch, it sends traffic to GREEN and by default replays GREEN's changes on BLUE">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker>
           </defs>
           <rect class="box" x="290" y="0" width="220" height="84" rx="14"/><text x="400" y="36">Browsers and</text><text x="400" y="68">applications</text>
           <line class="line" x1="400" y1="84" x2="400" y2="136"/>
           <rect class="box" x="290" y="140" width="220" height="400" rx="14"/><text class="name" x="400" y="190">Switchyard</text><text class="name" x="400" y="222">proxy</text>
-          <text class="small" x="400" y="430">replays each</text><text class="small" x="400" y="458">change on the</text><text class="small" x="400" y="486">other cluster</text>
+          <text class="small" x="400" y="430">replays changes</text><text class="small" x="400" y="458">on the other cluster</text><text class="small" x="400" y="486">by default</text>
           <path class="line t-blue" d="M290,270 L180,270"/><text class="lbl" x="235" y="256">traffic</text>
           <path class="line t-green" d="M510,270 L620,270"/><text class="lbl" x="565" y="256">traffic</text>
           <path class="line flow f-fwd" d="M160,370 L640,370"/>
@@ -109,8 +109,8 @@
           <p>Each cluster has its own database. A small Keycloak extension, loaded by every node of both clusters, reports logins, refreshes and logouts.</p></div>
         </li>
         <li data-phase="2" class="step">
-          <div><h3>The proxy replays every change</h3>
-          <p>The proxy replays each change on the other cluster moments later, in both directions. GREEN starts on a clone, a copy of BLUE's database, and catches up from the queue.</p></div>
+          <div><h3>Changes are replayed</h3>
+          <p>Captured changes are replayed on the other cluster in both directions. GREEN starts on a clone, a copy of BLUE's database, and catches up from the queue.</p></div>
         </li>
         <li data-phase="3" class="step">
           <div><h3>Switch, and the changes flow back</h3>
