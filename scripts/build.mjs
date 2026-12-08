@@ -90,6 +90,15 @@ const collect = (dir) => {
     }
   }
 };
+// the deck's Markdown for readers that do not run JavaScript, such as language-model tools (R-WEB-16);
+// a slide that imports another file with src: gets that file's slide, with the frontmatter of both, where the deck's keys win
+const deckMarkdown = (name) =>
+  readFileSync(join(slides, `${name}.md`), 'utf8').replace(/^---\nsrc: (\S+)\n([\s\S]*?)^---\n/gm, (_, src, own) => {
+    const [, front, body] = readFileSync(join(slides, src), 'utf8').match(/^---\n([\s\S]*?)^---\n([\s\S]*)$/m);
+    const keys = new Set(own.match(/^[\w-]+(?=:)/gm));
+    const imported = front.split('\n').filter((line) => !keys.has(line.match(/^[\w-]+(?=:)/)?.[0])).join('\n');
+    return `---\n${own}${imported}---\n${body.trimEnd()}\n\n`;
+  });
 const decks = Object.keys(meta).filter((name) => existsSync(join(slides, `${name}.md`)));
 const titles = {};
 for (const name of decks) {
@@ -100,6 +109,7 @@ for (const name of decks) {
   collect(join(slides, 'dist', name));
   cpSync(join(slides, 'dist', name), join(pub, 'slides', name), { recursive: true });
   titles[name] = readFileSync(join(slides, `${name}.md`), 'utf8').match(/^title:\s*(.+)$/m)?.[1] ?? name;
+  writeFileSync(join(pub, 'slides', `${name}.md`), deckMarkdown(name));
 }
 
 // MIT, ISC and Apache-2.0 require the notice and the licence text to travel with the copies

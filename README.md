@@ -19,7 +19,7 @@ Then open <http://localhost:8080>.
 The server sends no cache headers, so reload the page after each change to `public/`.
 
 `npm run build` fetches the Switchyard repository's one commit into `.cache/`, only the files it needs.
-It then copies the logos and fonts into `public/img` and `public/fonts`, builds the decks into `public/slides/`, and writes the page that lists them.
+It then copies the logos and fonts into `public/img` and `public/fonts`, builds the decks into `public/slides/` with each deck's Markdown next to them, and writes the page that lists them.
 Git ignores all of these.
 
 | Variable | Default | Effect |
@@ -33,6 +33,7 @@ The decks' footer shows the date and commit of the fetched ref.
 ## Content and licences
 
 The text follows the pitch deck in the Switchyard repository (CC BY 4.0), and the decks keep their licence.
+`public/llms.txt` summarizes Switchyard for language-model tools and links the docs and the decks' Markdown; it follows the pitch deck and the docs like the page, so a change to the deck's facts updates both.
 The fonts Barlow, Barlow Condensed and JetBrains Mono are under the SIL Open Font License 1.1; their licence texts are copied to `public/fonts/` with them.
 The build renders the social card `img/social-card.png` from the wide logo, and the page's `og:` tags point to the site's address.
 The build also writes `/slides/third-party-notices.txt`, which lists the packages in the decks' bundles with their licences.
