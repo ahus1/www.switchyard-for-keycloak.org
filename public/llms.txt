@@ -1,6 +1,9 @@
 # Switchyard for Keycloak
 
-> Switchyard upgrades Keycloak across minor or major versions without downtime, and rolls back the same way. Two clusters, BLUE on the current version and GREEN on the next one on a clone of the database, are kept in sync for users and sessions by a Keycloak extension and a proxy, which also switches the public traffic between them with one call. Sessions and refresh tokens keep working across the switch and the rollback, and applications need no changes.
+> Switchyard upgrades Keycloak across minor or major versions without downtime, and rolls back the same way.
+> Two clusters, BLUE on the current version and GREEN on the next one on a clone of the database, are kept in sync for users and sessions by a Keycloak extension and a controller.
+> Proxies route public traffic between them, and one call to the controller switches it.
+> Sessions and refresh tokens keep working across the switch and the rollback, and applications need no changes.
 
 Switchyard is a young community project, in preview; test an upgrade and the rollback in a rehearsal before relying on them in production.
 It supports upgrades between Keycloak 26.6, 26.7 and 26.8, and between 26.8 patch releases.
@@ -10,8 +13,8 @@ What it keeps in sync: users, including federated users, with their credentials,
 The limits that matter most:
 
 - Realm settings, clients, client scopes, roles, groups, organizations, identity providers, authentication flows and keys must not change during an upgrade, as Switchyard does not synchronize them; the proxy refuses such edits through it while Switchyard records.
-- The proxy runs as one instance while Switchyard records, and users get no answer while it restarts.
-- User-managed access (UMA) resources and permissions, and the state of Keycloak's workflows, are not synchronized.
+- A controller restart during a switch or while using the proxy route can lose queued changes, requiring [manual recovery](https://raw.githubusercontent.com/ahus1/switchyard-for-keycloak/main/docs/operations.md#after-a-controller-restart).
+- User-managed access (UMA) resources and permissions, and the state of Keycloak's workflows, are not synchronized; scheduled workflow steps can be missed or run twice after a switch.
 - Changes made directly in the database reach the other cluster only with a resync.
 
 It is not multi-region, not permanent, not active-active and not a merge of operations: it runs for a planned upgrade or switchover, and the last write of a user or session wins.
@@ -21,7 +24,7 @@ It is not multi-region, not permanent, not active-active and not a merge of oper
 - [README](https://raw.githubusercontent.com/ahus1/switchyard-for-keycloak/main/README.md): what Switchyard does, how to try it, its limitations and where to read more
 - [PRFAQ](https://raw.githubusercontent.com/ahus1/switchyard-for-keycloak/main/docs/prfaq.md): the goal, and what users and operators experience
 - [Operations guide](https://raw.githubusercontent.com/ahus1/switchyard-for-keycloak/main/docs/operations.md): preconditions, installation, the procedure of an upgrade, the runbook and all known limitations
-- [Architecture guide](https://raw.githubusercontent.com/ahus1/switchyard-for-keycloak/main/docs/architecture.md): how Switchyard works inside Keycloak and the proxy
+- [Architecture guide](https://raw.githubusercontent.com/ahus1/switchyard-for-keycloak/main/docs/architecture.md): how Switchyard works inside Keycloak, the controller and the proxies
 - [Supported Keycloak versions](https://raw.githubusercontent.com/ahus1/switchyard-for-keycloak/main/docs/supported-versions.md): the versions and upgrade paths each release supports
 - [Compose example](https://raw.githubusercontent.com/ahus1/switchyard-for-keycloak/main/examples/compose/README.md): a minimal deployment that walks through an upgrade and a rollback
 
